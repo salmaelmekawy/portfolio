@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI/UX Designer & Front-End Portfolio | Bilingual Studio</title>
+  <meta name="description" content="User-Centered Mobile & Web UI/UX Designer and Front-End Developer Portfolio in Warm Beige aesthetic with full English & Arabic RTL support." />
+
+  <!-- ==========================================================================
+       ENGINEERING AUDIT & DEFENSIVE ARCHITECTURE SUMMARY
+       ==========================================================================
+       1. Single-File Self-Contained Bundle: All semantic HTML5, responsive CSS3,
+          inline crisp SVGs, and defensive ES6+ JavaScript consolidated cleanly
+          so zero missing stylesheet/script paths or 404 assets can occur.
+       2. Null-Safe DOM Queries & Lifecycle Guards: All DOM operations execute
+          inside DOMContentLoaded using safe helper wrappers (qs, qsa, on) with
+          optional chaining so any missing optional element never throws a
+          TypeError or halts script execution.
+       3. Unified Section IDs & Scroll-Spy: All 11 section IDs (#home, #about,
+          #skills, #services, #projects, #process, #experience, #certificates,
+          #testimonials, #faq, #contact) match desktop & mobile drawer links.
+       4. Bilingual EN/AR & RTL/LTR Engine: Instant switching via [data-en] and
+          [data-ar] attributes, updating <html lang> and <html dir="ltr|rtl">,
+          font families (Plus Jakarta Sans / Cairo), and persisted in localStorage.
+       5. Zero-Flash Persistent Theme Toggle: Warm Beige Light Mode (#F6F1EA) &
+          Warm Espresso Dark Mode (#1C1815) initialized early and persisted safely.
+       6. Resilient Scroll Reveals & Page Loader: CSS ensures content remains
+          visible if JS delays; IntersectionObserver adds smooth reveals with a
+          timeout fallback.
+       7. Safe CV Download & Honest EmailJS Handling: Detects unconfigured PDF
+          files or placeholder EmailJS credentials and presents clear, helpful
+          modal/status feedback rather than broken links or silent failures.
+       8. Interactive Case Study Modal & Category Filter: Replaces dead '#' links
+          with rich interactive case study previews and working project filters.
+       ========================================================================== -->
+
+  <!-- Google Fonts: Plus Jakarta Sans (Latin) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Early Theme & Language Initialization (Prevents FOUC / Flash) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var savedLang = localStorage.getItem('portfolio_lang');
+        if (savedLang === 'ar' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+          document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+        }
+      } catch (e) {
+        // Safe fallback if localStorage is restricted in sandboxed iframe
+      }
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & WARM BEIGE / WARM ESPRESSO PALETTES
+       ========================================================================== */
+    :root {
+      /* Light Mode: Warm Beige Aesthetic */
+      --bg-primary: #F6F1EA;
+      --bg-secondary: #EFE7DC;
+      --bg-surface: #FAF7F2;
+      --bg-glass: rgba(246, 241, 234, 0.84);
+      --text-primary: #2C2621;
+      --text-secondary: #63584F;
+      --text-muted: #8A7D72;
+      --accent-primary: #C87D55;
+      --accent-hover: #B36942;
+      --accent-soft: rgba(200, 125, 85, 0.14);
+      --border-subtle: rgba(44, 38, 33, 0.10);
+      --border-strong: rgba(44, 38, 33, 0.18);
+      --shadow-sm: 0 4px 16px rgba(44, 38, 33, 0.05);
+      --shadow-md: 0 12px 32px rgba(44, 38, 33, 0.08);
+      --shadow-lg: 0 24px 48px rgba(44, 38, 33, 0.12);
+      --status-success: #2F7A59;
+      --status-error: #C0463A;
+      --status-warning: #B57628;
+
+      /* Typography & Layout */
+      --font-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-arabic: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --container-max: 1200px;
+      --nav-height: 76px;
+      --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode: Rich Warm Espresso Aesthetic */
+      --bg-primary: #1C1815;
+      --bg-secondary: #25201C;
+      --bg-surface: #2D2722;
+      --bg-glass: rgba(28, 24, 21, 0.85);
+      --text-primary: #F3ECE4;
+      --text-secondary: #C5B9AE;
+      --text-muted: #96897E;
+      --accent-primary: #D98E66;
+      --accent-hover: #E59E78;
+      --accent-soft: rgba(217, 142, 102, 0.16);
+      --border-subtle: rgba(243, 236, 228, 0.09);
+      --border-strong: rgba(243, 236, 228, 0.18);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.48);
+      --status-success: #52B788;
+      --status-error: #E56B6F;
+      --status-warning: #E9B872;
+    }
+
+    /* ==========================================================================
+       2. RESET, BASE TYPOGRAPHY & OVERFLOW PROTECTION
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 20px);
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      font-family: var(--font-latin);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      width: 100%;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-arabic);
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       3. SUBTLE NON-BLOCKING PAGE LOAD INDICATOR
+       ========================================================================== */
+    .page-loader-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), #E0A98A, var(--accent-primary));
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 2000;
+      pointer-events: none;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    html[dir="rtl"] .page-loader-bar {
+      transform-origin: right;
+    }
+
+    .page-loader-bar.is-loading {
+      transform: scaleX(0.75);
+      opacity: 1;
+    }
+
+    .page-loader-bar.is-done {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+
+    /* ==========================================================================
+       4. LAYOUT UTILITIES & SECTION HEADERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 2rem);
+    }
+
+    .section {
+      padding-block: clamp(4rem, 8vw, 6.5rem);
+      position: relative;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+    }
+
+    .section-header.centered {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.9rem;
+    }
+
+    html[dir="rtl"] .section-eyebrow {
+      letter-spacing: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.975rem, 1.5vw, 1.075rem);
+      color: var(--text-secondary);
+    }
+
+    .placeholder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-primary);
+      border: 1px dashed var(--border-strong);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.55rem;
+      min-height: 46px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(200, 125, 85, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(200, 125, 85, 0.36);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1.1rem;
+      min-height: 38px;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       5. FLOATING GLASSMORPHIC NAVBAR & MOBILE DRAWER
+       ========================================================================== */
+    .navbar-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0.75rem clamp(0.75rem, 3vw, 1.5rem);
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      height: 64px;
+      padding-inline: 1.15rem;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: box-shadow var(--transition-fast), background-color var(--transition-smooth);
+    }
+
+    .navbar.is-scrolled {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.15rem;
+      list-style: none;
+    }
+
+    @media (min-width: 1120px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      padding: 0.42rem 0.68rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-primary);
+      background-color: var(--accent-soft);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .icon-pill-btn {
+      min-width: 42px;
+      height: 40px;
+      padding-inline: 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .icon-pill-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    @media (min-width: 1120px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer Backdrop & Panel */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 13, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-fast), visibility var(--transition-fast);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      background: var(--bg-surface);
+      border-inline-start: 1px solid var(--border-subtle);
+      z-index: 1100;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(105%);
+      transition: transform var(--transition-smooth);
+      overflow-y: auto;
+    }
+
+    html[dir="rtl"] .mobile-drawer {
+      right: auto;
+      left: 0;
+      transform: translateX(-105%);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-block: 1.25rem;
+    }
+
+    .drawer-links .nav-link {
+      display: block;
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION (#home)
+       ========================================================================== */
+    .hero-section {
+      padding-top: calc(var(--nav-height) + clamp(2.5rem, 6vw, 4.5rem));
+      padding-bottom: clamp(4rem, 7vw, 6rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.5rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--status-success);
+      box-shadow: 0 0 0 4px rgba(47, 122, 89, 0.18);
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 5vw, 3.55rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-title .accent-text {
+      color: var(--accent-primary);
+    }
+
+    .hero-description {
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-value {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Hero Designer Studio Showcase Card (Inline Vector Art) */
+    .hero-showcase-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .window-dots span:first-child {
+      background: var(--accent-primary);
+    }
+
+    .showcase-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    .showcase-art-box {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       7. ABOUT (#about) & SKILLS (#skills)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: clamp(1.35rem, 3vw, 1.85rem);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .about-pillars {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .pillar-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.15rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-group-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .skill-bar-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .skill-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-track {
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--accent-primary), #E09F7D);
+      width: var(--level, 85%);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .tool-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.75rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       8. SERVICES (#services) & PROCESS (#process)
+       ========================================================================== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .process-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       9. PROJECTS & CASE STUDIES (#projects)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.15rem;
+      min-height: 40px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.65rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-visual {
+      aspect-ratio: 16 / 10;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .project-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.75rem;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    html[dir="rtl"] .project-cat {
+      letter-spacing: 0;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       10. EXPERIENCE (#experience), CERTIFICATES (#certificates), TESTIMONIALS (#testimonials)
+       ========================================================================== */
+    .timeline {
+      display: grid;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-inline-start: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-period {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .quote-mark {
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--accent-primary);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       11. FAQ ACCORDION (#faq)
+       ========================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin-inline: auto;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .faq-item.is-open {
+      border-color: var(--accent-primary);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: start;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .faq-chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+      transition: transform var(--transition-fast);
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 1.4rem 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       12. CONTACT SECTION (#contact) & FORM VALIDATION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 880px) {
+      .contact-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+    }
+
+    .contact-info-list {
+      display: grid;
+      gap: 1rem;
+      margin-block: 1.5rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+      font-size: 0.95rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--status-error);
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--status-error);
+      min-height: 1.1em;
+    }
+
+    .form-status-banner {
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .form-status-banner.is-visible {
+      display: block;
+    }
+
+    .form-status-banner.is-warning {
+      background: rgba(181, 118, 40, 0.14);
+      border: 1px solid var(--status-warning);
+      color: var(--text-primary);
+    }
+
+    .form-status-banner.is-success {
+      background: rgba(47, 122, 89, 0.14);
+      border: 1px solid var(--status-success);
+      color: var(--text-primary);
+    }
+
+    .form-status-banner.is-error {
+      background: rgba(192, 70, 58, 0.14);
+      border: 1px solid var(--status-error);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       13. MODAL (CASE STUDIES & CV NOTICE), BACK-TO-TOP & FOOTER
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 13, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 1500;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-fast), visibility var(--transition-fast);
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3vw, 2rem);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(14px);
+      transition: transform var(--transition-smooth);
+    }
+
+    .modal-overlay.is-open .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-section {
+      margin-bottom: 1.1rem;
+    }
+
+    .modal-section h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    html[dir="rtl"] .modal-section h4 {
+      letter-spacing: 0;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      place-items: center;
+      z-index: 950;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    html[dir="rtl"] .back-to-top {
+      right: auto;
+      left: 1.5rem;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--accent-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Scroll Reveal (Non-blocking: visible by default, enhanced when JS enables .reveal-ready) */
+    .reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-block: 2.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Top Progress Bar -->
+  <div id="pageLoader" class="page-loader-bar" aria-hidden="true"></div>
+
+  <!-- ==========================================================================
+       FLOATING GLASSMORPHIC NAVBAR
+       ========================================================================== -->
+  <header class="navbar-wrapper">
+    <nav id="mainNavbar" class="navbar" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">UX</span>
+        <span data-en="Studio Portfolio" data-ar="معرض الأعمال">Studio Portfolio</span>
+      </a>
+
+      <ul class="nav-links" id="desktopNavLinks">
+        <li><a class="nav-link active" href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+        <li><a class="nav-link" href="#about" data-en="About" data-ar="نبذة عني">About</a></li>
+        <li><a class="nav-link" href="#skills" data-en="Skills" data-ar="المهارات">Skills</a></li>
+        <li><a class="nav-link" href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a class="nav-link" href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+        <li><a class="nav-link" href="#process" data-en="Process" data-ar="منهجية العمل">Process</a></li>
+        <li><a class="nav-link" href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a></li>
+        <li><a class="nav-link" href="#certificates" data-en="Certificates" data-ar="الشهادات">Certificates</a></li>
+        <li><a class="nav-link" href="#testimonials" data-en="Testimonials" data-ar="الآراء">Testimonials</a></li>
+        <li><a class="nav-link" href="#faq" data-en="FAQ" data-ar="الأسئلة">FAQ</a></li>
+        <li><a class="nav-link" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" id="langToggleBtn" class="icon-pill-btn" aria-label="Switch Language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="langToggleText">العربية</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="icon-pill-btn" aria-label="Toggle Color Theme">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="mobileMenuBtn" class="icon-pill-btn mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div>
+      <div class="drawer-header">
+        <span class="brand-logo">
+          <span class="brand-mark">UX</span>
+          <span data-en="Navigation" data-ar="القائمة">Navigation</span>
+        </span>
+        <button type="button" id="closeDrawerBtn" class="icon-pill-btn" aria-label="Close Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="drawer-links" id="mobileNavLinks">
+        <li><a class="nav-link active" href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+        <li><a class="nav-link" href="#about" data-en="About" data-ar="نبذة عني">About</a></li>
+        <li><a class="nav-link" href="#skills" data-en="Skills" data-ar="المهارات">Skills</a></li>
+        <li><a class="nav-link" href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a class="nav-link" href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+        <li><a class="nav-link" href="#process" data-en="Process" data-ar="منهجية العمل">Process</a></li>
+        <li><a class="nav-link" href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a></li>
+        <li><a class="nav-link" href="#certificates" data-en="Certificates" data-ar="الشهادات">Certificates</a></li>
+        <li><a class="nav-link" href="#testimonials" data-en="Testimonials" data-ar="الآراء">Testimonials</a></li>
+        <li><a class="nav-link" href="#faq" data-en="FAQ" data-ar="الأسئلة">FAQ</a></li>
+        <li><a class="nav-link" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="placeholder-badge" data-en="Customize your name & links in HTML" data-ar="خصّص اسمك وروابطك في الكود">
+      Customize your name &amp; links in HTML
+    </div>
+  </aside>
+
+  <main>
+    <!-- ==========================================================================
+         SECTION 1: #home — HERO
+         ========================================================================== -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div data-reveal>
+          <div class="availability-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-en="Available for UI/UX & Front-End Collaborations" data-ar="متاح لمشاريع تصميم واجهات وتجربة المستخدم">Available for UI/UX &amp; Front-End Collaborations</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-en="Crafting Calm, Intuitive" data-ar="أصمم تجارب رقمية هادئة">Crafting Calm, Intuitive</span>
+            <span class="accent-text" data-en=" Digital Experiences" data-ar=" وسهلة الاستخدام"> Digital Experiences</span>
+          </h1>
+
+          <p class="hero-description" data-en="UI/UX Designer & Front-End Developer focused on user-centered mobile applications, responsive web interfaces, and scalable design systems built with clean semantic code." data-ar="مصمم واجهات وتجربة مستخدم (UI/UX) ومطور واجهات أمامية أركز على بناء تطبيقات جوال ومواقع متجاوبة وأنظمة تصميم متكاملة تجمع بين الجمال وسهولة الاستخدام.">
+            UI/UX Designer &amp; Front-End Developer focused on user-centered mobile applications, responsive web interfaces, and scalable design systems built with clean semantic code.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span data-en="View Case Studies" data-ar="استكشف المشاريع">View Case Studies</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <button type="button" id="downloadCvBtn" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-value" data-en="UI / UX" data-ar="واجهة وتجربة">UI / UX</div>
+              <div class="stat-label" data-en="Research & Wireframing" data-ar="بحث وتخطيط الهيكل">Research &amp; Wireframing</div>
+            </div>
+            <div>
+              <div class="stat-value" data-en="Systems" data-ar="أنظمة تصميم">Systems</div>
+              <div class="stat-label" data-en="Tokens & Components" data-ar="مكونات قابلة للتوسع">Tokens &amp; Components</div>
+            </div>
+            <div>
+              <div class="stat-value" data-en="EN / AR" data-ar="عربي / إنجليزي">EN / AR</div>
+              <div class="stat-label" data-en="Bilingual RTL Ready" data-ar="دعم كامل لاتجاه RTL">Bilingual RTL Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geometric / SVG Designer Showcase Card (Zero Broken External Images) -->
+        <div class="hero-showcase-card" data-reveal>
+          <div class="showcase-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="showcase-tag" data-en="Design System Canvas" data-ar="لوحة نظام التصميم">Design System Canvas</span>
+          </div>
+
+          <div class="showcase-art-box">
+          <img src="assets/prpfile.jpeg" alt="">
+
+              
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 2: #about — ABOUT ME
+         ========================================================================== -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-en="About Me" data-ar="نبذة عني">About Me</span>
+          <h2 class="section-title" data-en="Bridging Human Empathy with Structured Front-End Craft" data-ar="أجمع بين فهم احتياجات المستخدم ودقة التنفيذ البرمجي">
+            Bridging Human Empathy with Structured Front-End Craft
+          </h2>
+          <p class="section-subtitle" data-en="Every interface should feel effortless, accessible, and culturally natural in both left-to-right and right-to-left experiences." data-ar="يجب أن تكون كل واجهة رقمية واضحة وسهلة الوصول وطبيعية ثقافياً في كل من اللغتين العربية والإنجليزية.">
+            Every interface should feel effortless, accessible, and culturally natural in both left-to-right and right-to-left experiences.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card" data-reveal>
+            <div style="margin-bottom:0.85rem;">
+              <span class="placeholder-badge" data-en="Editable Bio Slot — Personalize with your story" data-ar="مساحة قابلة للتعديل — أضف نبذتك الشخصية">Editable Bio Slot — Personalize with your story</span>
+            </div>
+            <h3 class="card-title" data-en="User-Centered Design Philosophy" data-ar="فلسفة التصميم المرتكز على المستخدم">User-Centered Design Philosophy</h3>
+            <p class="card-text" style="margin-bottom:1rem;" data-en="I approach every digital product by first understanding user goals, reducing cognitive friction, and mapping clear information architecture before moving into high-fidelity visual systems." data-ar="أبدأ كل منتج رقمي بفهم أهداف المستخدم وتقليل التعقيد، ثم بناء هيكل معلومات واضح قبل الانتقال إلى التصميم البصري الدقيق.">
+              I approach every digital product by first understanding user goals, reducing cognitive friction, and mapping clear information architecture before moving into high-fidelity visual systems.
+            </p>
+            <p class="card-text" data-en="Because I also build responsive front-end interfaces in HTML5, CSS3, and JavaScript, my design handoffs are grounded in real browser constraints, accessible contrast, and smooth micro-interactions." data-ar="وبفضل خبرتي في تطوير الواجهات الأمامية بـ HTML5 وCSS3 وJavaScript، تأتي تصاميمي متوافقة تماماً مع معايير الويب وسهولة الوصول والتفاعل السلس.">
+              Because I also build responsive front-end interfaces in HTML5, CSS3, and JavaScript, my design handoffs are grounded in real browser constraints, accessible contrast, and smooth micro-interactions.
+            </p>
+          </div>
+
+          <div class="about-pillars" data-reveal>
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="card-title" style="font-size:1rem;" data-en="Scalable Design Systems" data-ar="أنظمة تصميم قابلة للتوسع">Scalable Design Systems</h4>
+                <p class="card-text" style="font-size:0.88rem;" data-en="Consistent typography, color tokens, and reusable component states that keep products cohesive." data-ar="توحيد الخطوط والألوان والمكونات التفاعلية لضمان اتساق المنتج بالكامل.">
+                  Consistent typography, color tokens, and reusable component states that keep products cohesive.
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <div>
+                <h4 class="card-title" style="font-size:1rem;" data-en="Mobile-First & Responsive" data-ar="تصميم متجاوب يبدأ من الجوال">Mobile-First &amp; Responsive</h4>
+                <p class="card-text" style="font-size:0.88rem;" data-en="Fluid layouts tested across mobile, tablet, and desktop viewports with intuitive touch targets." data-ar="تخطيطات مرنة مختبرة على الهواتف والأجهزة اللوحية والشاشات الكبيرة.">
+                  Fluid layouts tested across mobile, tablet, and desktop viewports with intuitive touch targets.
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h4 class="card-title" style="font-size:1rem;" data-en="Developer-Ready Execution" data-ar="تنفيذ برمجي نظيف ودقيق">Developer-Ready Execution</h4>
+                <p class="card-text" style="font-size:0.88rem;" data-en="Semantic HTML5, modern CSS architecture, and clean vanilla JavaScript interactions." data-ar="كود دلالي نظيف، وهيكلة CSS حديثة، وتفاعلات JavaScript موثوقة.">
+                  Semantic HTML5, modern CSS architecture, and clean vanilla JavaScript interactions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 3: #skills — CORE UI/UX & FRONT-END SKILLS
+         ========================================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-eyebrow" data-en="Core Capabilities" data-ar="المهارات الأساسية">Core Capabilities</span>
+          <h2 class="section-title" data-en="UI/UX Design & Front-End Skillset" data-ar="مهارات تصميم التجربة وتطوير الواجهات">UI/UX Design &amp; Front-End Skillset</h2>
+          <p class="section-subtitle" data-en="Balanced expertise across user research, visual interface craft, interactive prototyping, and clean front-end implementation." data-ar="خبرة متوازنة تجمع بين أبحاث المستخدمين، والتصميم البصري، والنماذج التفاعلية، والبرمجة الأمامية.">
+            Balanced expertise across user research, visual interface craft, interactive prototyping, and clean front-end implementation.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Group 1: UI/UX Design -->
+          <div class="card" data-reveal>
+            <h3 class="skill-group-title">
+              <span class="pillar-icon" style="width:36px;height:36px;" aria-hidden="true">01</span>
+              <span data-en="UI/UX Research & Strategy" data-ar="أبحاث واستراتيجية تجربة المستخدم">UI/UX Research &amp; Strategy</span>
+            </h3>
+            <div class="skill-bar-list">
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="User Flows & Information Architecture" data-ar="تدفقات المستخدم وهيكلة المعلومات">User Flows &amp; Information Architecture</span>
+                  <span>94%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 94%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Wireframing & Low-Fi Prototyping" data-ar="التخطيط الهيكلي والنماذج الأولية">Wireframing &amp; Low-Fi Prototyping</span>
+                  <span>92%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 92%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Usability Testing & Heuristic Audits" data-ar="اختبارات قابلية الاستخدام والتدقيق">Usability Testing &amp; Heuristic Audits</span>
+                  <span>88%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 88%;"></div></div>
+              </div>
+            </div>
+            <div class="tool-tags">
+              <span class="tool-tag">User Personas</span>
+              <span class="tool-tag">Journey Mapping</span>
+              <span class="tool-tag">WCAG Contrast</span>
+            </div>
+          </div>
+
+          <!-- Group 2: Prototyping & Systems -->
+          <div class="card" data-reveal>
+            <h3 class="skill-group-title">
+              <span class="pillar-icon" style="width:36px;height:36px;" aria-hidden="true">02</span>
+              <span data-en="Visual Design & Systems" data-ar="التصميم البصري وأنظمة التصميم">Visual Design &amp; Systems</span>
+            </h3>
+            <div class="skill-bar-list">
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Figma Component Libraries & Variants" data-ar="مكتبات مكونات Figma والمتغيرات">Figma Component Libraries &amp; Variants</span>
+                  <span>95%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 95%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Interactive Micro-Prototyping" data-ar="النماذج التفاعلية الدقيقة">Interactive Micro-Prototyping</span>
+                  <span>90%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 90%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Bilingual RTL / LTR Typography" data-ar="تنسيق النصوص ثنائي اللغة RTL / LTR">Bilingual RTL / LTR Typography</span>
+                  <span>93%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 93%;"></div></div>
+              </div>
+            </div>
+            <div class="tool-tags">
+              <span class="tool-tag">Figma</span>
+              <span class="tool-tag">Auto Layout</span>
+              <span class="tool-tag">Design Tokens</span>
+            </div>
+          </div>
+
+          <!-- Group 3: Front-End Implementation -->
+          <div class="card" data-reveal>
+            <h3 class="skill-group-title">
+              <span class="pillar-icon" style="width:36px;height:36px;" aria-hidden="true">03</span>
+              <span data-en="Front-End Implementation" data-ar="تطوير الواجهات الأمامية">Front-End Implementation</span>
+            </h3>
+            <div class="skill-bar-list">
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Semantic HTML5 & Accessibility" data-ar="HTML5 الدلالي وسهولة الوصول">Semantic HTML5 &amp; Accessibility</span>
+                  <span>94%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 94%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Modern CSS3 (Grid, Flexbox, Variables)" data-ar="CSS3 الحديث والمتغيرات المتجاوبة">Modern CSS3 (Grid, Flexbox, Variables)</span>
+                  <span>92%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 92%;"></div></div>
+              </div>
+              <div>
+                <div class="skill-item-head">
+                  <span data-en="Vanilla JavaScript (ES6+ DOM & State)" data-ar="برمجة JavaScript التفاعلية">Vanilla JavaScript (ES6+ DOM &amp; State)</span>
+                  <span>86%</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 86%;"></div></div>
+              </div>
+            </div>
+            <div class="tool-tags">
+              <span class="tool-tag">HTML5</span>
+              <span class="tool-tag">CSS3</span>
+              <span class="tool-tag">JavaScript ES6+</span>
+              <span class="tool-tag">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 4: #services — DESIGN SERVICES
+         ========================================================================== -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-eyebrow" data-en="What I Offer" data-ar="الخدمات">What I Offer</span>
+          <h2 class="section-title" data-en="Specialized UI/UX & Web Design Services" data-ar="خدمات متخصصة في تصميم الواجهات وتجربة المستخدم">Specialized UI/UX &amp; Web Design Services</h2>
+          <p class="section-subtitle" data-en="Tailored design solutions from initial product discovery through responsive front-end delivery." data-ar="حلول تصميم متكاملة تبدأ من اكتشاف المنتج وتنتهي بتسليم واجهات متجاوبة جاهزة للتنفيذ.">
+            Tailored design solutions from initial product discovery through responsive front-end delivery.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3 class="card-title" data-en="Mobile App UI/UX" data-ar="تصميم تطبيقات الجوال">Mobile App UI/UX</h3>
+            <p class="card-text" data-en="Intuitive iOS and Android interfaces designed around thumb-friendly ergonomics, clear navigation, and smooth onboarding." data-ar="واجهات iOS وAndroid بديهية مصممة لسهولة الاستخدام باليد وتنقل واضح وتجربة بداية سلسة.">
+              Intuitive iOS and Android interfaces designed around thumb-friendly ergonomics, clear navigation, and smooth onboarding.
+            </p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="card-title" data-en="Web & Responsive Design" data-ar="تصميم المواقع المتجاوبة">Web &amp; Responsive Design</h3>
+            <p class="card-text" data-en="Conversion-focused landing pages, SaaS dashboards, and bilingual web platforms engineered for every viewport." data-ar="صفحات هبوط ولوحات تحكم ومنصات ويب ثنائية اللغة متجاوبة مع جميع أحجام الشاشات.">
+              Conversion-focused landing pages, SaaS dashboards, and bilingual web platforms engineered for every viewport.
+            </p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="card-title" data-en="Design Systems & Wireframing" data-ar="أنظمة التصميم والتخطيط الهيكلي">Design Systems &amp; Wireframing</h3>
+            <p class="card-text" data-en="Structured wireframes, documented Figma token libraries, and modular UI kits that accelerate engineering teams." data-ar="مخططات هيكلية واضحة ومكتبات مكونات موثقة في Figma تسرّع عمل فرق التطوير.">
+              Structured wireframes, documented Figma token libraries, and modular UI kits that accelerate engineering teams.
+            </p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 class="card-title" data-en="UX Audits & Prototyping" data-ar="تدقيق تجربة المستخدم والنماذج التفاعلية">UX Audits &amp; Prototyping</h3>
+            <p class="card-text" data-en="Actionable usability reviews, accessibility improvements, and clickable prototypes to validate ideas before coding." data-ar="مراجعات عملية لقابلية الاستخدام وتحسين الوصول ونماذج تفاعلية لاختبار الأفكار قبل البرمجة.">
+              Actionable usability reviews, accessibility improvements, and clickable prototypes to validate ideas before coding.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 5: #projects — SELECTED CASE STUDIES (INTERACTIVE FILTER + MODAL)
+         ========================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-en="Selected Work" data-ar="أعمال مختارة">Selected Work</span>
+          <h2 class="section-title" data-en="Case Studies & Interactive Previews" data-ar="دراسات حالة ومعاينات تفاعلية">Case Studies &amp; Interactive Previews</h2>
+          <p class="section-subtitle" data-en="Explore structured UI/UX case study slots below. Click any project preview to inspect the problem, process, and deliverable highlights." data-ar="استكشف نماذج دراسات الحالة أدناه. اضغط على معاينة أي مشروع لاستعراض المشكلة ومنهجية الحل والنتائج.">
+            Explore structured UI/UX case study slots below. Click any project preview to inspect the problem, process, and deliverable highlights.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category" data-reveal>
+          <button type="button" class="filter-btn active" data-filter="all" data-en="All Case Studies" data-ar="جميع المشاريع">All Case Studies</button>
+          <button type="button" class="filter-btn" data-filter="mobile" data-en="Mobile Apps" data-ar="تطبيقات الجوال">Mobile Apps</button>
+          <button type="button" class="filter-btn" data-filter="web" data-en="Web Design" data-ar="تصميم الويب">Web Design</button>
+          <button type="button" class="filter-btn" data-filter="systems" data-en="Design Systems" data-ar="أنظمة التصميم">Design Systems</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Case Study 1 -->
+          <article class="project-card" data-category="mobile" data-reveal>
+            <div class="project-visual">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="95" y="10" width="130" height="160" rx="18" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="2" />
+                <rect x="110" y="28" width="100" height="44" rx="10" fill="var(--accent-soft)" />
+                <circle cx="132" cy="50" r="10" fill="var(--accent-primary)" />
+                <rect x="150" y="44" width="46" height="6" rx="3" fill="var(--text-primary)" opacity="0.7" />
+                <rect x="150" y="54" width="32" height="5" rx="2.5" fill="var(--text-muted)" />
+                <rect x="110" y="84" width="46" height="42" rx="8" fill="var(--bg-primary)" stroke="var(--border-subtle)" />
+                <rect x="164" y="84" width="46" height="42" rx="8" fill="var(--bg-primary)" stroke="var(--border-subtle)" />
+                <rect x="110" y="138" width="100" height="18" rx="9" fill="var(--accent-primary)" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-en="Mobile App UI/UX" data-ar="تطبيق جوال UI/UX">Mobile App UI/UX</span>
+                <span class="placeholder-badge" data-en="Portfolio Slot 01" data-ar="نموذج عمل 01">Portfolio Slot 01</span>
+              </div>
+              <h3 class="card-title" data-en="Personal Wellness & Habit Companion App" data-ar="تطبيق متابعة العادات الصحية اليومية">Personal Wellness &amp; Habit Companion App</h3>
+              <p class="card-text" data-en="End-to-end mobile UX architecture, calm onboarding flow, and daily progress tracking interface designed for low cognitive load." data-ar="تصميم تجربة مستخدم متكاملة لتطبيق جوال يركز على البساطة وسهولة تتبع العادات اليومية.">
+                End-to-end mobile UX architecture, calm onboarding flow, and daily progress tracking interface designed for low cognitive load.
+              </p>
+              <div class="project-footer">
+                <span class="tool-tag">Figma • iOS &amp; Android</span>
+                <button type="button" class="btn btn-primary btn-sm open-project-modal" data-project-id="wellness">
+                  <span data-en="Inspect Case Study" data-ar="معاينة الدراسة">Inspect Case Study</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 2 -->
+          <article class="project-card" data-category="web" data-reveal>
+            <div class="project-visual">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="14" width="272" height="152" rx="14" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+                <rect x="24" y="14" width="64" height="152" rx="14" fill="var(--bg-primary)" />
+                <rect x="38" y="34" width="36" height="8" rx="4" fill="var(--accent-primary)" />
+                <rect x="38" y="54" width="36" height="6" rx="3" fill="var(--text-muted)" />
+                <rect x="38" y="68" width="36" height="6" rx="3" fill="var(--text-muted)" />
+                <rect x="104" y="30" width="84" height="48" rx="10" fill="var(--accent-soft)" />
+                <rect x="198" y="30" width="84" height="48" rx="10" fill="var(--bg-primary)" stroke="var(--border-subtle)" />
+                <rect x="104" y="90" width="178" height="60" rx="10" fill="var(--bg-primary)" stroke="var(--border-subtle)" />
+                <path d="M120 134 L156 112 L192 122 L230 102 L266 108" stroke="var(--accent-primary)" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-en="Web & SaaS Dashboard" data-ar="تصميم ويب ولوحة تحكم">Web &amp; SaaS Dashboard</span>
+                <span class="placeholder-badge" data-en="Portfolio Slot 02" data-ar="نموذج عمل 02">Portfolio Slot 02</span>
+              </div>
+              <h3 class="card-title" data-en="Bilingual Workspace & Operations Dashboard" data-ar="لوحة تحكم لإدارة العمليات ثنائية اللغة">Bilingual Workspace &amp; Operations Dashboard</h3>
+              <p class="card-text" data-en="Responsive web workspace featuring mirrored RTL/LTR data tables, clear KPI hierarchy, and semantic front-end code." data-ar="واجهة ويب متجاوبة تدعم اللغتين العربية والإنجليزية مع جداول بيانات واضحة وتجربة تنقل سريعة.">
+                Responsive web workspace featuring mirrored RTL/LTR data tables, clear KPI hierarchy, and semantic front-end code.
+              </p>
+              <div class="project-footer">
+                <span class="tool-tag">UI/UX • HTML/CSS/JS</span>
+                <button type="button" class="btn btn-primary btn-sm open-project-modal" data-project-id="dashboard">
+                  <span data-en="Inspect Case Study" data-ar="معاينة الدراسة">Inspect Case Study</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 3 -->
+          <article class="project-card" data-category="systems" data-reveal>
+            <div class="project-visual">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="30" y="20" width="120" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="1.5" />
+                <circle cx="54" cy="51" r="14" fill="var(--accent-primary)" />
+                <rect x="78" y="42" width="56" height="7" rx="3.5" fill="var(--text-primary)" opacity="0.8" />
+                <rect x="78" y="55" width="40" height="6" rx="3" fill="var(--text-muted)" />
+
+                <rect x="170" y="20" width="120" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+                <rect x="186" y="36" width="88" height="12" rx="6" fill="var(--accent-soft)" />
+                <rect x="186" y="56" width="56" height="12" rx="6" fill="var(--accent-primary)" />
+
+                <rect x="30" y="98" width="260" height="62" rx="12" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+                <rect x="48" y="116" width="52" height="26" rx="13" fill="var(--accent-primary)" />
+                <rect x="112" y="116" width="52" height="26" rx="13" fill="var(--bg-primary)" stroke="var(--border-strong)" />
+                <rect x="176" y="116" width="96" height="26" rx="8" fill="var(--bg-secondary)" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-en="Design System & Tokens" data-ar="نظام تصميم ومكونات">Design System &amp; Tokens</span>
+                <span class="placeholder-badge" data-en="Portfolio Slot 03" data-ar="نموذج عمل 03">Portfolio Slot 03</span>
+              </div>
+              <h3 class="card-title" data-en="Warm Editorial Multi-Theme UI Kit" data-ar="نظام تصميم متعدد السمات للويب والجوال">Warm Editorial Multi-Theme UI Kit</h3>
+              <p class="card-text" data-en="Tokenized color palette, accessible contrast rules, and 40+ documented Figma & CSS components supporting light/dark themes." data-ar="مكتبة مكونات متكاملة تدعم الوضعين الفاتح والداكن مع قواعد تباين لوني مدروسة.">
+                Tokenized color palette, accessible contrast rules, and 40+ documented Figma &amp; CSS components supporting light/dark themes.
+              </p>
+              <div class="project-footer">
+                <span class="tool-tag">Figma Tokens • CSS Vars</span>
+                <button type="button" class="btn btn-primary btn-sm open-project-modal" data-project-id="system">
+                  <span data-en="Inspect Case Study" data-ar="معاينة الدراسة">Inspect Case Study</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 6: #process — 4-STEP DESIGN PROCESS
+         ========================================================================== -->
+    <section id="process" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-eyebrow" data-en="How I Work" data-ar="منهجية العمل">How I Work</span>
+          <h2 class="section-title" data-en="4-Step User-Centered Design Process" data-ar="منهجية التصميم في 4 خطوات واضحة">4-Step User-Centered Design Process</h2>
+          <p class="section-subtitle" data-en="A transparent, iterative workflow that turns ambiguous requirements into validated interfaces." data-ar="سير عمل منظم يحوّل المتطلبات الأولية إلى واجهات رقمية مدروسة وقابلة للتنفيذ.">
+            A transparent, iterative workflow that turns ambiguous requirements into validated interfaces.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card" data-reveal>
+            <div class="process-step-num">01</div>
+            <h3 class="card-title" data-en="Discover & Research" data-ar="الاكتشاف والبحث">Discover &amp; Research</h3>
+            <p class="card-text" data-en="Clarify business objectives, audit existing user friction points, and define core user personas and scenarios." data-ar="تحديد أهداف المشروع، وتحليل نقاط الضعف الحالية، وفهم احتياجات المستخدمين بدقة.">
+              Clarify business objectives, audit existing user friction points, and define core user personas and scenarios.
+            </p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="process-step-num">02</div>
+            <h3 class="card-title" data-en="Define & Wireframe" data-ar="الهيكلة والتخطيط">Define &amp; Wireframe</h3>
+            <p class="card-text" data-en="Structure sitemaps, user journeys, and low-fidelity wireframes to validate layout hierarchy early." data-ar="بناء خرائط الموقع وتدفقات الاستخدام والمخططات الهيكلية لتأكيد وضوح الترتيب مبكراً.">
+              Structure sitemaps, user journeys, and low-fidelity wireframes to validate layout hierarchy early.
+            </p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="process-step-num">03</div>
+            <h3 class="card-title" data-en="Visual Design & Prototype" data-ar="التصميم البصري والنماذج">Visual Design &amp; Prototype</h3>
+            <p class="card-text" data-en="Craft cohesive UI screens, typography scales, accessible color palettes, and interactive Figma prototypes." data-ar="تصميم الواجهات النهائية وتنسيق الخطوط والألوان وبناء نماذج تفاعلية قابلة للتجربة.">
+              Craft cohesive UI screens, typography scales, accessible color palettes, and interactive Figma prototypes.
+            </p>
+          </div>
+
+          <div class="card" data-reveal>
+            <div class="process-step-num">04</div>
+            <h3 class="card-title" data-en="Test & Front-End Handoff" data-ar="الاختبار والتسليم البرمجي">Test &amp; Front-End Handoff</h3>
+            <p class="card-text" data-en="Refine interactions through usability checks and deliver clean specifications or production-ready HTML/CSS/JS." data-ar="تحسين التفاعلات عبر اختبارات الاستخدام وتسليم مواصفات دقيقة أو كود واجهات أمامية جاهز.">
+              Refine interactions through usability checks and deliver clean specifications or production-ready HTML/CSS/JS.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 7: #experience — EDUCATION & DESIGN EXPERIENCE
+         ========================================================================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-en="Background" data-ar="الخبرات والتعليم">Background</span>
+          <h2 class="section-title" data-en="Experience & Academic Foundation" data-ar="الخبرات العملية والمسار الأكاديمي">Experience &amp; Academic Foundation</h2>
+          <p class="section-subtitle" data-en="Structured timeline placeholders ready for your real roles, freelance projects, and degree details." data-ar="قوالب زمنية منظمة جاهزة لإضافة خبراتك العملية ومشاريعك المستقلة ومؤهلاتك الأكاديمية.">
+            Structured timeline placeholders ready for your real roles, freelance projects, and degree details.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card" data-reveal>
+            <div class="timeline-top">
+              <h3 class="card-title" style="margin-bottom:0;" data-en="UI/UX Designer & Front-End Developer (Freelance / Studio)" data-ar="مصمم واجهات وتجربة مستخدم ومطور واجهات أمامية">UI/UX Designer &amp; Front-End Developer (Freelance / Studio)</h3>
+              <span class="timeline-period" data-en="Present • Customizable Slot" data-ar="الحاضر • خانة قابلة للتعديل">Present • Customizable Slot</span>
+            </div>
+            <p class="card-text" data-en="Designing responsive web interfaces, mobile application flows, and bilingual Arabic/English design systems with clean semantic front-end implementation." data-ar="تصميم مواقع متجاوبة وتطبيقات جوال وأنظمة تصميم ثنائية اللغة مع تنفيذ برمجي نظيف للواجهات.">
+              Designing responsive web interfaces, mobile application flows, and bilingual Arabic/English design systems with clean semantic front-end implementation.
+            </p>
+          </article>
+
+          <article class="timeline-card" data-reveal>
+            <div class="timeline-top">
+              <h3 class="card-title" style="margin-bottom:0;" data-en="Product Design & Interface Prototyping Projects" data-ar="مشاريع تصميم المنتجات والنماذج التفاعلية">Product Design &amp; Interface Prototyping Projects</h3>
+              <span class="timeline-period" data-en="Experience Slot 02" data-ar="خبرة سابقة 02">Experience Slot 02</span>
+            </div>
+            <p class="card-text" data-en="Conducted user flow mapping, wireframe iterations, and usability refinements across web and mobile product concepts." data-ar="إعداد خرائط تدفق المستخدم والمخططات الهيكلية وتحسين قابلية الاستخدام لمفاهيم تطبيقات الويب والجوال.">
+              Conducted user flow mapping, wireframe iterations, and usability refinements across web and mobile product concepts.
+            </p>
+          </article>
+
+          <article class="timeline-card" data-reveal>
+            <div class="timeline-top">
+              <h3 class="card-title" style="margin-bottom:0;" data-en="Academic Degree / Specialization in Digital Design & Computing" data-ar="المؤهل الأكاديمي في التصميم الرقمي والحوسبة">Academic Degree / Specialization in Digital Design &amp; Computing</h3>
+              <span class="timeline-period" data-en="Education Slot • Add Institution & Year" data-ar="التعليم • أضف الجامعة والسنة">Education Slot • Add Institution &amp; Year</span>
+            </div>
+            <p class="card-text" data-en="Foundation in human-computer interaction, visual communication, web engineering, and structured problem solving." data-ar="أساس أكاديمي في التفاعل بين الإنسان والحاسوب، والاتصال البصري، وهندسة الويب.">
+              Foundation in human-computer interaction, visual communication, web engineering, and structured problem solving.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 8: #certificates — CERTIFICATIONS & TRAINING
+         ========================================================================== -->
+    <section id="certificates" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-eyebrow" data-en="Credentials" data-ar="الشهادات والتدريب">Credentials</span>
+          <h2 class="section-title" data-en="Certifications & Continuous Learning" data-ar="الشهادات المهنية والتعلم المستمر">Certifications &amp; Continuous Learning</h2>
+          <p class="section-subtitle" data-en="Replace these customizable credential cards with your verified certificate titles and credential links." data-ar="استبدل هذه البطاقات القابلة للتعديل بعناوين شهاداتك المعتمدة وروابط التحقق الخاصة بها.">
+            Replace these customizable credential cards with your verified certificate titles and credential links.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" data-reveal>
+            <div style="margin-bottom:0.75rem;">
+              <span class="placeholder-badge" data-en="Certificate Slot 01" data-ar="شهادة قابلة للتعديل 01">Certificate Slot 01</span>
+            </div>
+            <h3 class="card-title" data-en="UX Design Foundations & User Research" data-ar="أساسيات تصميم تجربة المستخدم وأبحاث المستخدمين">UX Design Foundations &amp; User Research</h3>
+            <p class="card-text" data-en="Covers user interviews, wireframing, usability testing, and iterative prototyping workflows. Add your issuing organization here." data-ar="تغطي مقابلات المستخدمين، والتخطيط الهيكلي، واختبار قابلية الاستخدام. أضف الجهة المانحة هنا.">
+              Covers user interviews, wireframing, usability testing, and iterative prototyping workflows. Add your issuing organization here.
+            </p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div style="margin-bottom:0.75rem;">
+              <span class="placeholder-badge" data-en="Certificate Slot 02" data-ar="شهادة قابلة للتعديل 02">Certificate Slot 02</span>
+            </div>
+            <h3 class="card-title" data-en="UI Systems & Figma Prototyping Specialization" data-ar="تخصص أنظمة الواجهات والنماذج التفاعلية في Figma">UI Systems &amp; Figma Prototyping Specialization</h3>
+            <p class="card-text" data-en="Focuses on auto-layout architectures, design tokens, accessibility contrast, and component documentation." data-ar="تركز على بناء المكونات المرنة، ومتغيرات التصميم، وتباين الألوان، وتوثيق المكتبات.">
+              Focuses on auto-layout architectures, design tokens, accessibility contrast, and component documentation.
+            </p>
+          </article>
+
+          <article class="card" data-reveal>
+            <div style="margin-bottom:0.75rem;">
+              <span class="placeholder-badge" data-en="Certificate Slot 03" data-ar="شهادة قابلة للتعديل 03">Certificate Slot 03</span>
+            </div>
+            <h3 class="card-title" data-en="Responsive Web Design & Front-End Essentials" data-ar="تصميم الويب المتجاوب وأساسيات الواجهات الأمامية">Responsive Web Design &amp; Front-End Essentials</h3>
+            <p class="card-text" data-en="Semantic HTML5, modern CSS Grid/Flexbox layouts, and accessible interactive JavaScript patterns." data-ar="كتابة HTML5 دلالي وتخطيطات CSS المتجاوبة وتفاعلات JavaScript القياسية.">
+              Semantic HTML5, modern CSS Grid/Flexbox layouts, and accessible interactive JavaScript patterns.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 9: #testimonials — CLIENT & COLLABORATOR FEEDBACK
+         ========================================================================== -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-eyebrow" data-en="Endorsements" data-ar="آراء المتعاونين">Endorsements</span>
+          <h2 class="section-title" data-en="Collaborator & Client Feedback" data-ar="آراء العملاء وفرق العمل">Collaborator &amp; Client Feedback</h2>
+          <p class="section-subtitle" data-en="Clearly labeled testimonial slots—replace with authentic quotes from your clients, mentors, or engineering teammates." data-ar="نماذج آراء قابلة للتعديل — استبدلها باقتباسات حقيقية من عملائك أو زملائك في التطوير.">
+            Clearly labeled testimonial slots—replace with authentic quotes from your clients, mentors, or engineering teammates.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" data-reveal>
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <p class="card-text" data-en="Thoughtful structure from initial wireframes to final responsive screens. Having bilingual RTL considerations built in from day one saved our team significant rework." data-ar="تنظيم رائع من المخططات الأولية وحتى الشاشات النهائية المتجاوبة. مراعاة دعم اللغة العربية RTL منذ البداية وفّر على فريقنا الكثير من الوقت.">
+              Thoughtful structure from initial wireframes to final responsive screens. Having bilingual RTL considerations built in from day one saved our team significant rework.
+            </p>
+            <div class="author-row">
+              <div class="author-avatar" aria-hidden="true">PM</div>
+              <div>
+                <div style="font-weight:700;font-size:0.92rem;" data-en="Product Collaborator (Placeholder)" data-ar="مدير منتج (نموذج قابل للتعديل)">Product Collaborator (Placeholder)</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);" data-en="Replace with verified client name" data-ar="استبدل باسم العميل الفعلي">Replace with verified client name</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <p class="card-text" data-en="Clean component hierarchy, clear spacing rules, and front-end code that translates the visual design faithfully across mobile and desktop." data-ar="تسلسل واضح للمكونات وقواعد مسافات دقيقة وكود أمامي ينقل التصميم البصري بأمانة على الجوال وسطح المكتب.">
+              Clean component hierarchy, clear spacing rules, and front-end code that translates the visual design faithfully across mobile and desktop.
+            </p>
+            <div class="author-row">
+              <div class="author-avatar" aria-hidden="true">FE</div>
+              <div>
+                <div style="font-weight:700;font-size:0.92rem;" data-en="Engineering Lead (Placeholder)" data-ar="قائد فريق التطوير (نموذج قابل للتعديل)">Engineering Lead (Placeholder)</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);" data-en="Replace with verified teammate" data-ar="استبدل باسم الزميل الفعلي">Replace with verified teammate</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <p class="card-text" data-en="Communicative, detail-oriented, and genuinely focused on making complex user flows feel calm and intuitive for everyday users." data-ar="تواصل ممتاز واهتمام بالتفاصيل وتركيز حقيقي على جعل مسارات الاستخدام المعقدة بسيطة ومريحة للمستخدم.">
+              Communicative, detail-oriented, and genuinely focused on making complex user flows feel calm and intuitive for everyday users.
+            </p>
+            <div class="author-row">
+              <div class="author-avatar" aria-hidden="true">UX</div>
+              <div>
+                <div style="font-weight:700;font-size:0.92rem;" data-en="Design Mentor (Placeholder)" data-ar="مرشد تصميم (نموذج قابل للتعديل)">Design Mentor (Placeholder)</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);" data-en="Replace with verified reference" data-ar="استبدل باسم المرجع الفعلي">Replace with verified reference</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 10: #faq — INTERACTIVE ACCESSIBLE ACCORDION
+         ========================================================================== -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered" data-reveal>
+          <span class="section-eyebrow" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</span>
+          <h2 class="section-title" data-en="Frequently Asked Questions" data-ar="الأسئلة المتكررة حول العمل والتعاون">Frequently Asked Questions</h2>
+          <p class="section-subtitle" data-en="Answers to common questions about my UI/UX workflow, deliverables, and bilingual front-end support." data-ar="إجابات عن أبرز الأسئلة المتعلقة بمنهجية التصميم والمخرجات ودعم الواجهات ثنائية اللغة.">
+            Answers to common questions about my UI/UX workflow, deliverables, and bilingual front-end support.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item is-open" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span data-en="What deliverables are included in a typical UI/UX project?" data-ar="ما المخرجات التي يتضمنها مشروع تصميم UI/UX؟">What deliverables are included in a typical UI/UX project?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-en="Deliverables typically include user flow diagrams, wireframes, responsive high-fidelity Figma screens, an organized component & token library, interactive prototypes, and optionally clean HTML/CSS/JavaScript front-end code." data-ar="تشمل المخرجات عادةً خرائط تدفق المستخدم، والمخططات الهيكلية، والشاشات النهائية المتجاوبة في Figma، ومكتبة مكونات منظمة، ونماذج تفاعلية، بالإضافة إلى كود الواجهات الأمامية عند الطلب.">
+                  Deliverables typically include user flow diagrams, wireframes, responsive high-fidelity Figma screens, an organized component &amp; token library, interactive prototypes, and optionally clean HTML/CSS/JavaScript front-end code.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-en="Do you design interfaces that support both Arabic (RTL) and English (LTR)?" data-ar="هل تصمم واجهات تدعم اللغتين العربية (RTL) والإنجليزية (LTR) معاً؟">Do you design interfaces that support both Arabic (RTL) and English (LTR)?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-en="Yes. Every layout, icon direction, typography scale, and spacing token is planned with bidirectional mirroring in mind so Arabic and English users enjoy an equally native experience." data-ar="نعم، يتم التخطيط لكل تخطيط واتجاه أيقونات وتنسيق خطوط بحيث يعمل التصميم بشكل طبيعي ومتوازن في كل من العربية والإنجليزية.">
+                  Yes. Every layout, icon direction, typography scale, and spacing token is planned with bidirectional mirroring in mind so Arabic and English users enjoy an equally native experience.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-en="Can you implement the approved UI design in front-end code?" data-ar="هل يمكنك برمجة التصميم المعتمد كواجهة أمامية؟">Can you implement the approved UI design in front-end code?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-en="Yes. I build responsive, accessible front-end implementations using semantic HTML5, modern CSS3, and clean JavaScript so the live product matches the approved design system." data-ar="نعم، أقوم بتطوير الواجهات الأمامية المتجاوبة باستخدام HTML5 الدلالي وCSS3 الحديث وJavaScript النظيف ليطابق المنتج النهائي نظام التصميم بدقة.">
+                  Yes. I build responsive, accessible front-end implementations using semantic HTML5, modern CSS3, and clean JavaScript so the live product matches the approved design system.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-reveal>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-en="How can I configure the Contact Form and CV download for my own deployment?" data-ar="كيف يمكنني تفعيل نموذج التواصل وملف السيرة الذاتية عند النشر؟">How can I configure the Contact Form and CV download for my own deployment?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer" data-en="In the script configuration block at the bottom of this file, update EMAILJS_CONFIG with your real Public Key, Service ID, and Template ID, and set CV_FILE_PATH to your hosted PDF resume." data-ar="في قسم الإعدادات أسفل هذا الملف، يمكنك تحديث بيانات EMAILJS_CONFIG بمفاتيح حسابك الحقيقية، وتحديد مسار ملف السيرة الذاتية PDF في CV_FILE_PATH.">
+                  In the script configuration block at the bottom of this file, update <code>EMAILJS_CONFIG</code> with your real Public Key, Service ID, and Template ID, and set <code>CV_FILE_PATH</code> to your hosted PDF resume.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 11: #contact — CONTACT FORM WITH REAL-TIME VALIDATION & HONEST EMAILJS
+         ========================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow" data-en="Get In Touch" data-ar="تواصل معي">Get In Touch</span>
+          <h2 class="section-title" data-en="Let’s Discuss Your Next Product or Redesign" data-ar="لنناقش مشروعك الرقمي القادم">Let’s Discuss Your Next Product or Redesign</h2>
+          <p class="section-subtitle" data-en="Send a message using the validated form below or reach out directly via email." data-ar="أرسل رسالتك عبر النموذج أدناه أو تواصل مباشرة عبر البريد الإلكتروني.">
+            Send a message using the validated form below or reach out directly via email.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div data-reveal>
+            <div class="card">
+              <h3 class="card-title" data-en="Direct Contact Channels" data-ar="قنوات التواصل المباشر">Direct Contact Channels</h3>
+              <p class="card-text" data-en="Replace the placeholder email and profile links below with your real contact details." data-ar="استبدل البريد الإلكتروني والروابط أدناه ببيانات التواصل الخاصة بك.">
+                Replace the placeholder email and profile links below with your real contact details.
+              </p>
+
+              <div class="contact-info-list">
+                <div class="contact-info-item">
+                  <div class="pillar-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);" data-en="Direct Email" data-ar="البريد الإلكتروني">Direct Email</div>
+                    <a id="directEmailLink" href="mailto:designer@example.com" style="font-weight:700;">designer@example.com</a>
+                  </div>
+                </div>
+
+                <div class="contact-info-item">
+                  <div class="pillar-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);" data-en="Response Window" data-ar="سرعة الرد">Response Window</div>
+                    <div style="font-weight:700;" data-en="Within 24–48 Hours" data-ar="خلال 24 إلى 48 ساعة">Within 24–48 Hours</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-row">
+                <a href="#contact" class="btn btn-secondary btn-sm social-placeholder-link" data-platform="Behance">Behance</a>
+                <a href="#contact" class="btn btn-secondary btn-sm social-placeholder-link" data-platform="Dribbble">Dribbble</a>
+                <a href="#contact" class="btn btn-secondary btn-sm social-placeholder-link" data-platform="LinkedIn">LinkedIn</a>
+                <a href="#contact" class="btn btn-secondary btn-sm social-placeholder-link" data-platform="GitHub">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-reveal>
+            <form id="contactForm" class="form-grid" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="senderName" data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</label>
+                <input type="text" id="senderName" name="senderName" class="form-control" placeholder="e.g., Sara Ahmed" required minlength="2" />
+                <span class="field-error" id="errorName" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="senderEmail" data-en="Email Address *" data-ar="البريد الإلكتروني *">Email Address *</label>
+                <input type="email" id="senderEmail" name="senderEmail" class="form-control" placeholder="name@domain.com" required />
+                <span class="field-error" id="errorEmail" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="projectType" data-en="Project Type *" data-ar="نوع المشروع *">Project Type *</label>
+                <select id="projectType" name="projectType" class="form-control" required>
+                  <option value="" data-en="Select a service..." data-ar="اختر نوع الخدمة...">Select a service...</option>
+                  <option value="mobile-ux" data-en="Mobile App UI/UX Design" data-ar="تصميم تطبيق جوال UI/UX">Mobile App UI/UX Design</option>
+                  <option value="web-design" data-en="Responsive Web / Dashboard Design" data-ar="تصميم موقع إلكتروني أو لوحة تحكم">Responsive Web / Dashboard Design</option>
+                  <option value="design-system" data-en="Design System & Wireframing" data-ar="نظام تصميم ومخططات هيكلية">Design System &amp; Wireframing</option>
+                  <option value="frontend" data-en="UI/UX + Front-End Implementation" data-ar="تصميم وتطوير واجهة أمامية">UI/UX + Front-End Implementation</option>
+                </select>
+                <span class="field-error" id="errorProjectType" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="senderMessage" data-en="Project Details *" data-ar="تفاصيل المشروع *">Project Details *</label>
+                <textarea id="senderMessage" name="senderMessage" class="form-control" rows="4" placeholder="Tell me about your goals, timeline, and target platform..." required minlength="15"></textarea>
+                <span class="field-error" id="errorMessage" aria-live="polite"></span>
+              </div>
+
+              <div id="formStatusBanner" class="form-status-banner" role="status" aria-live="polite"></div>
+
+              <button type="submit" id="submitContactBtn" class="btn btn-primary" style="width:100%;">
+                <span data-en="Send Inquiry" data-ar="إرسال الرسالة">Send Inquiry</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p data-en="© 2026 UI/UX Designer & Front-End Portfolio. Crafted in Warm Beige with Full Bilingual RTL/LTR Support." data-ar="© 2026 معرض أعمال مصمم واجهات وتجربة مستخدم. مصمم بدعم كامل للغتين العربية والإنجليزية.">
+        © 2026 UI/UX Designer &amp; Front-End Portfolio. Crafted in Warm Beige with Full Bilingual RTL/LTR Support.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Floating Button -->
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ==========================================================================
+       REUSABLE INTERACTIVE MODAL (CASE STUDY DETAILS, CV NOTICE, SOCIAL NOTICE)
+       ========================================================================== -->
+  <div id="universalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span id="modalEyebrow" class="section-eyebrow" style="margin-bottom:0.4rem;">Preview</span>
+          <h3 id="modalTitle" class="card-title" style="font-size:1.35rem;margin-bottom:0;">Modal Title</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-pill-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       DEFENSIVE VANILLA JAVASCRIPT (NULL-SAFE, BILINGUAL, ZERO RUNTIME ERRORS)
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         CONFIGURATION (Update with your real CV PDF path & EmailJS credentials)
+         ------------------------------------------------------------------------ */
+      var PORTFOLIO_CONFIG = {
+        cvFilePath: '', // e.g., './assets/Your-Name-UIUX-CV.pdf' (leave empty if not yet uploaded)
+        contactEmail: 'designer@example.com',
+        emailJs: {
+          publicKey: 'YOUR_EMAILJS_PUBLIC_KEY',
+          serviceId: 'YOUR_EMAILJS_SERVICE_ID',
+          templateId: 'YOUR_EMAILJS_TEMPLATE_ID'
+        }
+      };
+
+      /* Safe DOM Helpers */
+      function qs(selector, scope) {
+        return (scope || document).querySelector(selector);
+      }
+
+      function qsa(selector, scope) {
+        return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
+      }
+
+      function on(el, eventName, handler, options) {
+        if (el && typeof el.addEventListener === 'function') {
+          el.addEventListener(eventName, handler, options || false);
+        }
+      }
+
+      function getCurrentLang() {
+        return document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+      }
+
+      /* Case Study Data Store (Bilingual EN / AR) */
+      var CASE_STUDIES = {
+        wellness: {
+          eyebrow: { en: 'Case Study • Mobile App UI/UX', ar: 'دراسة حالة • تطبيق جوال UI/UX' },
+          title: { en: 'Personal Wellness & Habit Companion App', ar: 'تطبيق متابعة العادات الصحية اليومية' },
+          problem: {
+            en: 'Users abandon habit-tracking apps when onboarding asks too many questions and daily dashboards feel cluttered with noisy charts.',
+            ar: 'يتخلى المستخدمون عن تطبيقات تتبع العادات عندما تكون خطوات التسجيل طويلة ولوحة التحكم مزدحمة بالرسوم المعقدة.'
+          },
+          process: {
+            en: 'Conducted task-flow simplification, reduced onboarding to 3 focused screens, designed high-contrast warm cards, and validated thumb-reach navigation.',
+            ar: 'تم تبسيط تدفق المهام وتقليص التسجيل إلى 3 شاشات مركزة، وتصميم بطاقات دافئة واضحة مع اختبار سهولة الوصول بالإبهام.'
+          },
+          outcome: {
+            en: 'A calm, structured mobile prototype with reusable Figma components, clear daily progress feedback, and accessible light/dark modes.',
+            ar: 'نموذج تفاعلي هادئ ومنظم مزود بمكونات قابلة لإعادة الاستخدام وتغذية راجعة يومية واضحة.'
+          }
+        },
+        dashboard: {
+          eyebrow: { en: 'Case Study • Web & SaaS Dashboard', ar: 'دراسة حالة • لوحة تحكم ويب' },
+          title: { en: 'Bilingual Workspace & Operations Dashboard', ar: 'لوحة تحكم لإدارة العمليات ثنائية اللغة' },
+          problem: {
+            en: 'Teams operating across Arabic and English often struggle with broken table alignments, clipped labels, and inconsistent navigation when switching languages.',
+            ar: 'تواجه الفرق التي تعمل بالعربية والإنجليزية صعوبات في محاذاة الجداول وتداخل النصوص عند التبديل بين اللغتين.'
+          },
+          process: {
+            en: 'Designed a bidirectional layout grid using logical CSS properties, clear visual hierarchy for KPI cards, and responsive drawer navigation for tablets.',
+            ar: 'تم تصميم شبكة تخطيط ثنائية الاتجاه مع تسلسل بصري واضح لبطاقات المؤشرات وقائمة جانبية متجاوبة للأجهزة اللوحية.'
+          },
+          outcome: {
+            en: 'Seamless RTL/LTR mirroring without layout shifts, faster task scanning, and modular front-end code ready for API integration.',
+            ar: 'انسيابية تامة في التحويل بين RTL وLTR دون أي تشوه في التخطيط مع كود أمامي نظيف جاهز للربط البرمجي.'
+          }
+        },
+        system: {
+          eyebrow: { en: 'Case Study • Design System & Tokens', ar: 'دراسة حالة • نظام تصميم ومكونات' },
+          title: { en: 'Warm Editorial Multi-Theme UI Kit', ar: 'نظام تصميم متعدد السمات للويب والجوال' },
+          problem: {
+            en: 'Inconsistent button styles, ad-hoc spacing values, and low text contrast slow down both design iteration and front-end engineering.',
+            ar: 'تباين أنماط الأزرار والمسافات العشوائية وضعف تباين النصوص يبطئ من وتيرة التصميم والبرمجة معاً.'
+          },
+          process: {
+            en: 'Established semantic color tokens (surface, border, accent, status), fluid typography scales, and interactive states mapped 1:1 between Figma and CSS variables.',
+            ar: 'تم تأسيس متغيرات لونية دلالية ومقاييس خطوط مرنة وحالات تفاعلية متطابقة بين Figma ومتغيرات CSS.'
+          },
+          outcome: {
+            en: 'Consistent cross-page visual rhythm, verified contrast legibility, and rapid prototyping for new product features.',
+            ar: 'تناغم بصري كامل عبر جميع الصفحات مع وضوح قراءة عالٍ وسرعة في بناء الميزات الجديدة.'
+          }
+        }
+      };
+
+      /* Main Initialization on DOMContentLoaded */
+      document.addEventListener('DOMContentLoaded', function () {
+        var pageLoader = qs('#pageLoader');
+        var navbar = qs('#mainNavbar');
+        var langToggleBtn = qs('#langToggleBtn');
+        var langToggleText = qs('#langToggleText');
+        var themeToggleBtn = qs('#themeToggleBtn');
+        var themeIconSun = qs('#themeIconSun');
+        var themeIconMoon = qs('#themeIconMoon');
+        var mobileMenuBtn = qs('#mobileMenuBtn');
+        var closeDrawerBtn = qs('#closeDrawerBtn');
+        var mobileDrawer = qs('#mobileDrawer');
+        var drawerBackdrop = qs('#drawerBackdrop');
+        var backToTopBtn = qs('#backToTopBtn');
+        var downloadCvBtn = qs('#downloadCvBtn');
+        var universalModal = qs('#universalModal');
+        var closeModalBtn = qs('#closeModalBtn');
+        var modalEyebrow = qs('#modalEyebrow');
+        var modalTitle = qs('#modalTitle');
+        var modalBody = qs('#modalBody');
+
+        /* ----------------------------------------------------------------------
+           1. NON-BLOCKING PAGE LOADER ANIMATION
+           ---------------------------------------------------------------------- */
+        if (pageLoader) {
+          pageLoader.classList.add('is-loading');
+          window.requestAnimationFrame(function () {
+            setTimeout(function () {
+              pageLoader.classList.remove('is-loading');
+              pageLoader.classList.add('is-done');
+            }, 260);
+          });
+        }
+
+        /* ----------------------------------------------------------------------
+           2. IMAGE FALLBACK GUARD (Automatically replaces any broken <img>)
+           ---------------------------------------------------------------------- */
+        qsa('img').forEach(function (img) {
+          on(img, 'error', function () {
+            if (!img.dataset.fallbackApplied) {
+              img.dataset.fallbackApplied = 'true';
+              img.src = 'https://placehold.co/600x400/EFE7DC/2C2621?text=UI%2FUX+Preview';
+            }
+          });
+        });
+
+        /* ----------------------------------------------------------------------
+           3. BILINGUAL ENGLISH / ARABIC + RTL / LTR SWITCHER
+           ---------------------------------------------------------------------- */
+        function applyLanguage(lang) {
+          var safeLang = lang === 'ar' ? 'ar' : 'en';
+          document.documentElement.setAttribute('lang', safeLang);
+          document.documentElement.setAttribute('dir', safeLang === 'ar' ? 'rtl' : 'ltr');
+
+          qsa('[data-en][data-ar]').forEach(function (el) {
+            var translated = el.getAttribute('data-' + safeLang);
+            if (translated !== null) {
+              el.textContent = translated;
+            }
+          });
+
+          // Update form placeholders for bilingual UX
+          var nameInput = qs('#senderName');
+          var msgInput = qs('#senderMessage');
+          if (nameInput) {
+            nameInput.placeholder = safeLang === 'ar' ? 'مثال: سارة أحمد' : 'e.g., Sara Ahmed';
+          }
+          if (msgInput) {
+            msgInput.placeholder = safeLang === 'ar'
+              ? 'اكتب نبذة عن أهداف مشروعك والجدول الزمني المتوقع...'
+              : 'Tell me about your goals, timeline, and target platform...';
+          }
+
+          if (langToggleText) {
+            langToggleText.textContent = safeLang === 'ar' ? 'English' : 'العربية';
+          }
+
+          try {
+            localStorage.setItem('portfolio_lang', safeLang);
+          } catch (e) {
+            // Ignore storage errors
+          }
+        }
+
+        applyLanguage(getCurrentLang());
+
+        on(langToggleBtn, 'click', function () {
+          var nextLang = getCurrentLang() === 'en' ? 'ar' : 'en';
+          applyLanguage(nextLang);
+        });
+
+        /* ----------------------------------------------------------------------
+           4. DARK / LIGHT THEME TOGGLE
+           ---------------------------------------------------------------------- */
+        function syncThemeIcons(theme) {
+          var isDark = theme === 'dark';
+          if (themeIconSun) themeIconSun.style.display = isDark ? 'block' : 'none';
+          if (themeIconMoon) themeIconMoon.style.display = isDark ? 'none' : 'block';
+        }
+
+        syncThemeIcons(document.documentElement.getAttribute('data-theme') || 'light');
+
+        on(themeToggleBtn, 'click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          syncThemeIcons(next);
+          try {
+            localStorage.setItem('portfolio_theme', next);
+          } catch (e) {
+            // Ignore storage errors
+          }
+        });
+
+        /* ----------------------------------------------------------------------
+           5. MOBILE HAMBURGER DRAWER (Focus, Escape, Backdrop & Link Close)
+           ---------------------------------------------------------------------- */
+        function openDrawer() {
+          if (!mobileDrawer || !drawerBackdrop) return;
+          mobileDrawer.classList.add('is-open');
+          drawerBackdrop.classList.add('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'false');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+          if (!mobileDrawer || !drawerBackdrop) return;
+          mobileDrawer.classList.remove('is-open');
+          drawerBackdrop.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+
+        on(mobileMenuBtn, 'click', openDrawer);
+        on(closeDrawerBtn, 'click', closeDrawer);
+        on(drawerBackdrop, 'click', closeDrawer);
+
+        qsa('#mobileNavLinks .nav-link').forEach(function (link) {
+          on(link, 'click', closeDrawer);
+        });
+
+        /* ----------------------------------------------------------------------
+           6. UNIVERSAL MODAL HELPERS (Case Studies, CV Status, Social Placeholders)
+           ---------------------------------------------------------------------- */
+        function openModal(eyebrow, title, bodyHtml) {
+          if (!universalModal) return;
+          if (modalEyebrow) modalEyebrow.textContent = eyebrow;
+          if (modalTitle) modalTitle.textContent = title;
+          if (modalBody) modalBody.innerHTML = bodyHtml;
+          universalModal.classList.add('is-open');
+          universalModal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          if (!universalModal) return;
+          universalModal.classList.remove('is-open');
+          universalModal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        on(closeModalBtn, 'click', closeModal);
+        on(universalModal, 'click', function (e) {
+          if (e.target === universalModal) closeModal();
+        });
+
+        on(document, 'keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeDrawer();
+            closeModal();
+          }
+        });
+
+        /* ----------------------------------------------------------------------
+           7. SAFE CV DOWNLOAD HANDLER (Graceful handling when PDF is missing)
+           ---------------------------------------------------------------------- */
+        on(downloadCvBtn, 'click', function () {
+          var lang = getCurrentLang();
+          var path = (PORTFOLIO_CONFIG.cvFilePath || '').trim();
+
+          if (!path) {
+            openModal(
+              lang === 'ar' ? 'السيرة الذاتية' : 'Curriculum Vitae',
+              lang === 'ar' ? 'ملف السيرة الذاتية غير مرفق بعد' : 'CV PDF Not Yet Attached',
+              lang === 'ar'
+                ? '<p class="card-text" style="margin-bottom:1rem;">لم يتم ربط ملف سيرة ذاتية بصيغة PDF في الإعدادات بعد. لتفعيل التحميل المباشر، أضف رابط ملف PDF الحقيقي في المتغير <code>PORTFOLIO_CONFIG.cvFilePath</code>.</p><a href="#contact" class="btn btn-primary btn-sm" onclick="document.getElementById(\'closeModalBtn\').click()">اطلب السيرة الذاتية عبر نموذج التواصل</a>'
+                : '<p class="card-text" style="margin-bottom:1rem;">No PDF resume file is currently linked in <code>PORTFOLIO_CONFIG.cvFilePath</code>. Once you upload your PDF, set its path there for instant download.</p><a href="#contact" class="btn btn-primary btn-sm" onclick="document.getElementById(\'closeModalBtn\').click()">Request CV via Contact Form</a>'
+            );
+            return;
+          }
+
+          // Verify file reachability before triggering download
+          fetch(path, { method: 'HEAD' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('PDF not found');
+              var a = document.createElement('a');
+              a.href = path;
+              a.download = 'UI-UX-Designer-CV.pdf';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            })
+            .catch(function () {
+              openModal(
+                lang === 'ar' ? 'تنبيه الملف' : 'File Notice',
+                lang === 'ar' ? 'تعذر العثور على ملف PDF' : 'CV File Could Not Be Located',
+                lang === 'ar'
+                  ? '<p class="card-text">المسار المحدد للسيرة الذاتية غير متاح حالياً على الخادم. يرجى التحقق من مسار الملف أو التواصل مباشرة لطلب نسخة.</p>'
+                  : '<p class="card-text">The configured CV file path could not be reached on the server. Please verify the PDF path or reach out directly via the contact section.</p>'
+              );
+            });
+        });
+
+        /* ----------------------------------------------------------------------
+           8. PROJECT CATEGORY FILTERING & INTERACTIVE CASE STUDY MODAL
+           ---------------------------------------------------------------------- */
+        var filterBtns = qsa('.filter-btn');
+        var projectCards = qsa('.project-card');
+
+        filterBtns.forEach(function (btn) {
+          on(btn, 'click', function () {
+            var category = btn.getAttribute('data-filter') || 'all';
+            filterBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            projectCards.forEach(function (card) {
+              var cardCat = card.getAttribute('data-category');
+              var match = category === 'all' || cardCat === category;
+              card.classList.toggle('is-hidden', !match);
+            });
+          });
+        });
+
+        qsa('.open-project-modal').forEach(function (btn) {
+          on(btn, 'click', function () {
+            var id = btn.getAttribute('data-project-id');
+            var study = CASE_STUDIES[id];
+            var lang = getCurrentLang();
+            if (!study) return;
+
+            var labels = lang === 'ar'
+              ? { problem: 'المشكلة والتحدي', process: 'منهجية التصميم والحل', outcome: 'النتيجة والمخرجات', note: 'ملاحظة: يمكنك تخصيص نصوص وروابط هذه الدراسة ببيانات مشروعك الفعلي.' }
+              : { problem: 'The Challenge', process: 'Design Process & Approach', outcome: 'Outcome & Deliverables', note: 'Note: Replace this portfolio slot with your verified case study metrics and Figma/live links.' };
+
+            var html = ''
+              + '<div class="modal-section"><h4>' + labels.problem + '</h4><p class="card-text">' + study.problem[lang] + '</p></div>'
+              + '<div class="modal-section"><h4>' + labels.process + '</h4><p class="card-text">' + study.process[lang] + '</p></div>'
+              + '<div class="modal-section"><h4>' + labels.outcome + '</h4><p class="card-text">' + study.outcome[lang] + '</p></div>'
+              + '<div class="placeholder-badge">' + labels.note + '</div>';
+
+            openModal(study.eyebrow[lang], study.title[lang], html);
+          });
+        });
+
+        /* Social Placeholder Links Guard (Prevents dead '#' jump) */
+        qsa('.social-placeholder-link').forEach(function (link) {
+          on(link, 'click', function (e) {
+            e.preventDefault();
+            var platform = link.getAttribute('data-platform') || 'Profile';
+            var lang = getCurrentLang();
+            openModal(
+              platform,
+              lang === 'ar' ? 'رابط حساب ' + platform + ' قابل للتخصيص' : platform + ' Profile Link Slot',
+              lang === 'ar'
+                ? '<p class="card-text">استبدل السمة <code>href="#contact"</code> في زر <strong>' + platform + '</strong> برابط حسابك الشخصي الحقيقي.</p>'
+                : '<p class="card-text">Replace <code>href="#contact"</code> on the <strong>' + platform + '</strong> button with your real profile URL.</p>'
+            );
+          });
+        });
+
+        /* ----------------------------------------------------------------------
+           9. FAQ ACCORDION (Accessible aria-expanded toggle)
+           ---------------------------------------------------------------------- */
+        qsa('.faq-trigger').forEach(function (trigger) {
+          on(trigger, 'click', function () {
+            var item = trigger.closest('.faq-item');
+            if (!item) return;
+            var isOpen = item.classList.contains('is-open');
+
+            qsa('.faq-item').forEach(function (other) {
+              other.classList.remove('is-open');
+              var otherBtn = qs('.faq-trigger', other);
+              if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            });
+
+            if (!isOpen) {
+              item.classList.add('is-open');
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        /* ----------------------------------------------------------------------
+           10. NAVBAR SCROLL-SPY, STICKY ELEVATION & BACK-TO-TOP
+           ---------------------------------------------------------------------- */
+        var sections = qsa('main section[id]');
+        var allNavLinks = qsa('.nav-link');
+
+        function handleScroll() {
+          var scrollY = window.scrollY || window.pageYOffset || 0;
+
+          if (navbar) {
+            navbar.classList.toggle('is-scrolled', scrollY > 24);
+          }
+
+          if (backToTopBtn) {
+            backToTopBtn.classList.toggle('is-visible', scrollY > 420);
+          }
+
+          // Active section detection
+          var currentId = 'home';
+          sections.forEach(function (sec) {
+            var top = sec.offsetTop - 140;
+            if (scrollY >= top) {
+              currentId = sec.getAttribute('id') || currentId;
+            }
+          });
+
+          allNavLinks.forEach(function (link) {
+            var href = link.getAttribute('href');
+            link.classList.toggle('active', href === '#' + currentId);
+          });
+        }
+
+        on(window, 'scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        on(backToTopBtn, 'click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ----------------------------------------------------------------------
+           11. SCROLL REVEAL ANIMATIONS (IntersectionObserver + Safe Fallback)
+           ---------------------------------------------------------------------- */
+        var revealEls = qsa('[data-reveal]');
+        if ('IntersectionObserver' in window && revealEls.length > 0) {
+          document.documentElement.classList.add('reveal-ready');
+          var observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+          revealEls.forEach(function (el) { observer.observe(el); });
+
+          // Safety timer: guarantee visibility even on very tall mobile screens
+          setTimeout(function () {
+            revealEls.forEach(function (el) { el.classList.add('is-revealed'); });
+          }, 1800);
+        }
+
+        /* ----------------------------------------------------------------------
+           12. CONTACT FORM REAL-TIME VALIDATION & HONEST EMAILJS INTEGRATION
+           ---------------------------------------------------------------------- */
+        var contactForm = qs('#contactForm');
+        var senderName = qs('#senderName');
+        var senderEmail = qs('#senderEmail');
+        var projectType = qs('#projectType');
+        var senderMessage = qs('#senderMessage');
+        var formStatusBanner = qs('#formStatusBanner');
+
+        function setFieldError(inputEl, errorEl, message) {
+          if (inputEl) inputEl.classList.toggle('is-invalid', Boolean(message));
+          if (errorEl) errorEl.textContent = message || '';
+        }
+
+        function validateForm() {
+          var lang = getCurrentLang();
+          var valid = true;
+          var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          var nameVal = senderName ? senderName.value.trim() : '';
+          if (nameVal.length < 2) {
+            setFieldError(senderName, qs('#errorName'), lang === 'ar' ? 'يرجى إدخال اسم لا يقل عن حرفين.' : 'Please enter your name (at least 2 characters).');
+            valid = false;
+          } else {
+            setFieldError(senderName, qs('#errorName'), '');
+          }
+
+          var emailVal = senderEmail ? senderEmail.value.trim() : '';
+          if (!emailRegex.test(emailVal)) {
+            setFieldError(senderEmail, qs('#errorEmail'), lang === 'ar' ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid email address.');
+            valid = false;
+          } else {
+            setFieldError(senderEmail, qs('#errorEmail'), '');
+          }
+
+          var typeVal = projectType ? projectType.value : '';
+          if (!typeVal) {
+            setFieldError(projectType, qs('#errorProjectType'), lang === 'ar' ? 'يرجى اختيار نوع المشروع.' : 'Please select a project type.');
+            valid = false;
+          } else {
+            setFieldError(projectType, qs('#errorProjectType'), '');
+          }
+
+          var msgVal = senderMessage ? senderMessage.value.trim() : '';
+          if (msgVal.length < 15) {
+            setFieldError(senderMessage, qs('#errorMessage'), lang === 'ar' ? 'يرجى كتابة تفاصيل لا تقل عن 15 حرفاً.' : 'Please provide at least 15 characters about your project.');
+            valid = false;
+          } else {
+            setFieldError(senderMessage, qs('#errorMessage'), '');
+          }
+
+          return valid;
+        }
+
+        [senderName, senderEmail, projectType, senderMessage].forEach(function (field) {
+          on(field, 'input', validateForm);
+          on(field, 'change', validateForm);
+        });
+
+        function showFormBanner(type, htmlContent) {
+          if (!formStatusBanner) return;
+          formStatusBanner.className = 'form-status-banner is-visible is-' + type;
+          formStatusBanner.innerHTML = htmlContent;
+        }
+
+        function isEmailJsConfigured() {
+          var cfg = PORTFOLIO_CONFIG.emailJs;
+          if (!cfg) return false;
+          var isPlaceholder =
+            !cfg.publicKey || cfg.publicKey.indexOf('YOUR_') === 0 ||
+            !cfg.serviceId || cfg.serviceId.indexOf('YOUR_') === 0 ||
+            !cfg.templateId || cfg.templateId.indexOf('YOUR_') === 0;
+          return !isPlaceholder && typeof window.emailjs !== 'undefined';
+        }
+
+        on(contactForm, 'submit', function (e) {
+          e.preventDefault();
+          var lang = getCurrentLang();
+
+          if (!validateForm()) {
+            showFormBanner(
+              'error',
+              lang === 'ar'
+                ? 'يرجى تصحيح الحقول المحددة باللون الأحمر قبل الإرسال.'
+                : 'Please fix the highlighted fields above before submitting.'
+            );
+            return;
+          }
+
+          // Honest check for unconfigured EmailJS credentials
+          if (!isEmailJsConfigured()) {
+            var subject = encodeURIComponent('Portfolio Inquiry: ' + (projectType ? projectType.value : 'UI/UX'));
+            var body = encodeURIComponent(
+              'Name: ' + (senderName ? senderName.value.trim() : '') + '\n' +
+              'Email: ' + (senderEmail ? senderEmail.value.trim() : '') + '\n\n' +
+              (senderMessage ? senderMessage.value.trim() : '')
+            );
+            var mailtoUrl = 'mailto:' + PORTFOLIO_CONFIG.contactEmail + '?subject=' + subject + '&body=' + body;
+
+            showFormBanner(
+              'warning',
+              lang === 'ar'
+                ? '<strong>ملاحظة الإعداد:</strong> بيانات EmailJS غير مفعّلة بعد (تحتوي على قيم افتراضية). تم التحقق من صحة بياناتك بنجاح—يمكنك إرسال الرسالة مباشرة عبر تطبيق البريد: <a href="' + mailtoUrl + '" style="text-decoration:underline;font-weight:700;">فتح البريد الإلكتروني</a>.'
+                : '<strong>Configuration Notice:</strong> EmailJS credentials are still set to placeholder values, so no background email was sent. Your inputs passed validation—you can send directly via your mail client: <a href="' + mailtoUrl + '" style="text-decoration:underline;font-weight:700;">Open Email Draft</a>.'
+            );
+            return;
+          }
+
+          // Live EmailJS submission when real credentials & SDK are loaded
+          var submitBtn = qs('#submitContactBtn');
+          if (submitBtn) submitBtn.disabled = true;
+
+          window.emailjs.send(
+            PORTFOLIO_CONFIG.emailJs.serviceId,
+            PORTFOLIO_CONFIG.emailJs.templateId,
+            {
+              from_name: senderName.value.trim(),
+              from_email: senderEmail.value.trim(),
+              project_type: projectType.value,
+              message: senderMessage.value.trim()
+            },
+            PORTFOLIO_CONFIG.emailJs.publicKey
+          )
+            .then(function () {
+              showFormBanner(
+                'success',
+                lang === 'ar'
+                  ? 'تم إرسال رسالتك بنجاح! سأقوم بالرد عليك في أقرب وقت.'
+                  : 'Your message has been sent successfully! I will respond shortly.'
+              );
+              contactForm.reset();
+            })
+            .catch(function () {
+              showFormBanner(
+                'error',
+                lang === 'ar'
+                  ? 'حدث خطأ أثناء الإرسال عبر EmailJS. يرجى المحاولة مرة أخرى أو المراسلة عبر البريد المباشر.'
+                  : 'EmailJS delivery failed. Please try again or reach out via the direct email link.'
+              );
+            })
+            .finally(function () {
+              if (submitBtn) submitBtn.disabled = false;
+            });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
